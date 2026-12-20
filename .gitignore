@@ -1,0 +1,16 @@
+# 投稿データ
+/data/*.csv
+
+# 環境変数
+.env
+
+# OS関連
+.DS_Store
+Thumbs.db
+
+# エディタ設定
+.vscode/
+.idea/
+
+# DBとの接続処理
+config/local.php
