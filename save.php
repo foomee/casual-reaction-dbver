@@ -47,80 +47,56 @@ if (!is_string($comment)) {
     exit("不正なコメントです。");
 }
 
-
-$pdo->beginTransaction();
-
-$sql = "INSERT INTO reaction_posts (
-    work_id,
-    comment
-) VALUES (
-    :work_id,
-    :comment
-)";
-
-$stmt = $pdo->prepare($sql);
-
-$stmt->bindValue(":work_id", $work_id, PDO::PARAM_INT);
-$stmt->bindValue(":comment", $comment);
-
-$stmt->execute();
-
-$post_id = $pdo->lastInsertId();
-
-$sql = "INSERT INTO reaction_items (
-    post_id,
-    reaction
-) VALUES (
-    :post_id,
-    :reaction
-)";
-
-$stmt = $pdo->prepare($sql);
-
-foreach ($reactions as $reaction) {
-    $stmt->bindValue(":post_id", $post_id, PDO::PARAM_INT);
-    $stmt->bindValue(":reaction", $reaction);
-
-    $stmt->execute();
+// コメントの文字数を確認
+if (mb_strlen($comment) > 500) {
+    exit("コメントは500文字以内で入力してください。");
 }
-
-$sql = "INSERT INTO reaction_items (
-    post_id,
-    reaction
-) VALUES (
-    :post_id,
-    :reaction
-)";
-
-$stmt = $pdo->prepare($sql);
-
-foreach ($reactions as $reaction) {
-    $stmt->bindValue(":post_id", $post_id, PDO::PARAM_INT);
-    $stmt->bindValue(":reaction", $reaction);
-
-    $stmt->execute();
-}
-
-$pdo->commit();
 
 
 try {
-    // トランザクション開始
     $pdo->beginTransaction();
 
-    // reaction_postsへのINSERT
+    // 投稿本体を保存
+    $sql = "INSERT INTO reaction_posts (
+        work_id,
+        comment
+    ) VALUES (
+        :work_id,
+        :comment
+    )";
 
-    // 投稿IDの取得
+    $stmt = $pdo->prepare($sql);
+
+    $stmt->bindValue(":work_id", $work_id, PDO::PARAM_INT);
+    $stmt->bindValue(":comment", $comment);
+
+    $stmt->execute();
+
+    // 投稿IDを取得
     $post_id = $pdo->lastInsertId();
 
-    // reaction_itemsへのINSERT
+    // リアクションを保存
+    $sql = "INSERT INTO reaction_items (
+        post_id,
+        reaction
+    ) VALUES (
+        :post_id,
+        :reaction
+    )";
 
-    // トランザクション確定
+    $stmt = $pdo->prepare($sql);
+
+    foreach ($reactions as $reaction) {
+        $stmt->bindValue(":post_id", $post_id, PDO::PARAM_INT);
+        $stmt->bindValue(":reaction", $reaction);
+
+        $stmt->execute();
+    }
+
     $pdo->commit();
 
 } catch (PDOException $e) {
 
-    // トランザクションを取り消す
     if ($pdo->inTransaction()) {
         $pdo->rollBack();
     }

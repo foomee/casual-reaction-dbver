@@ -75,7 +75,12 @@ if (!$work) {
 
                 <p>コメント（任意）</p>
 
-                <textarea name="comment" rows="4" cols="40"></textarea>
+                <textarea 
+                    name="comment" 
+                    rows="4" 
+                    cols="40" 
+                    maxlength="500"
+                ></textarea>
 
                 <input
                     type="hidden"
