@@ -23,7 +23,7 @@ require_once __DIR__ . "/get_works.php";
 
             <?php foreach ($works as $work): ?>
 
-                <article class="work-card">
+                <a href="detail.php?id=<?= h($work["id"]) ?>" class="work-card">
 
                     <div class="work-thumbnail">
                         <?php if ($work["image_path"] !== null): ?>
@@ -41,7 +41,7 @@ require_once __DIR__ . "/get_works.php";
                         <p><?= h($work["description"]) ?></p>
                     </div>
 
-                </article>
+                </a>
 
             <?php endforeach; ?>
 
