@@ -2,6 +2,7 @@
 
 require_once __DIR__ . "/db.php";
 require_once __DIR__ . "/functions.php";
+require_once __DIR__ . "/reactions.php";
 
 // URLから作品IDを取得
 $id = filter_input(INPUT_GET, "id", FILTER_VALIDATE_INT);
@@ -52,6 +53,42 @@ if (!$work) {
 
         <!-- 作品説明 -->
         <p><?= h($work["description"]) ?></p>
+
+        <!-- リアクション投稿フォーム -->
+        <section class="reaction-form">
+            <h2>リアクションを送る</h2>
+
+            <form action="save.php" method="post">
+
+                <p>リアクションを選択してください</p>
+
+                <?php foreach ($allowed_reactions as $reaction): ?>
+                    <label>
+                        <input
+                            type="checkbox"
+                            name="reactions[]"
+                            value="<?= h($reaction) ?>"
+                        >
+                        <?= h($reaction) ?>
+                    </label>
+                <?php endforeach; ?>
+
+                <p>コメント（任意）</p>
+
+                <textarea name="comment" rows="4" cols="40"></textarea>
+
+                <input
+                    type="hidden"
+                    name="work_id"
+                    value="<?= h($work["id"]) ?>"
+                >
+
+                <p>
+                    <button type="submit">送信</button>
+                </p>
+
+            </form>
+        </section>
 
     </main>
 
