@@ -95,6 +95,17 @@ if (!$work) {
             </form>
         </section>
 
+        <a href="index.php">作品一覧に戻る</a>
+
+        <!-- リアクション表示 -->
+        <section class="reaction-area">
+            <h2>リアクション</h2>
+
+            <?php require "result.php"; ?>
+        </section>
+
+        <a href="index.php">作品一覧に戻る</a>
+
     </main>
 
 </body>
