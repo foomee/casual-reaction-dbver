@@ -62,16 +62,18 @@ if (!$work) {
 
                 <p>リアクションを選択してください</p>
 
-                <?php foreach ($allowed_reactions as $reaction): ?>
-                    <label>
-                        <input
-                            type="checkbox"
-                            name="reactions[]"
-                            value="<?= h($reaction) ?>"
-                        >
-                        <?= h($reaction) ?>
-                    </label>
-                <?php endforeach; ?>
+                <div class="reaction-options">
+                    <?php foreach ($allowed_reactions as $reaction): ?>
+                        <label class="reaction-option">
+                            <input
+                                type="checkbox"
+                                name="reactions[]"
+                                value="<?= h($reaction) ?>"
+                            >
+                        <span><?= h($reaction) ?></span>
+                        </label>
+                    <?php endforeach; ?>
+                </div>
 
                 <p>コメント（任意）</p>
 

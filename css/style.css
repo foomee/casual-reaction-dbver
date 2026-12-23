@@ -8,9 +8,30 @@
 
 body {
     margin: 0;
-    background-color: #121218;
-    color: #F5F5F7;
+    background-color: var(--bg-main);
+    color: var(--text-main);
     font-family: sans-serif;
+}
+
+:root {
+    /* 背景色 */
+    --bg-main: #0B0D18;
+    --bg-card: #15182A;
+    --bg-card-hover: #1D2138;
+    --bg-input: #101322;
+    --bg-thumbnail: #20243A;
+
+    /* ボーダー */
+    --border: #303650;
+
+    /* アクセントカラー */
+    --accent: #9B7BFF;
+    --accent-hover: #B49AFF;
+    --accent-selected: #30264F;
+
+    /* テキスト */
+    --text-main: #F1F0F8;
+    --text-sub: #A5A8BE;
 }
 
 /* =========================
@@ -46,8 +67,8 @@ h1 {
 .work-card {
     display: flex;
     min-height: 150px;
-    background-color: #1D1D27;
-    border: 1px solid #30303D;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
     border-radius: 8px;
     overflow: hidden;
     text-decoration: none;
@@ -56,8 +77,8 @@ h1 {
 }
 
 .work-card:hover {
-    background-color: #252532;
-    border-color: #FF5CA8;
+    background-color: var(--bg-card-hover);
+    border-color: var(--accent);
 }
 
 /* サムネイル用領域 */
@@ -97,7 +118,7 @@ h1 {
 }
 
 .work-card:hover h2 {
-    color: #FF85BD;
+    color: var(--accent-hover);
 }
 
 /* 作品詳細ページ */
@@ -130,8 +151,8 @@ h1 {
     max-width: 960px;
     padding: 24px;
     margin-bottom: 40px;
-    background-color: #1D1D27;
-    border: 1px solid #30303D;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
     border-radius: 8px;
 }
 
@@ -155,8 +176,8 @@ h1 {
 
 .reaction-form button {
     padding: 10px 24px;
-    background-color: #FF5CA8;
-    color: #121218;
+    background-color: var(--accent);
+    color: var(--bg-main);
     border: none;
     border-radius: 6px;
     font-weight: bold;
@@ -165,8 +186,55 @@ h1 {
 }
 
 .reaction-form button:hover {
-    background-color: #FF85BD;
+    background-color: var(--accent-hover);
 }
+
+
+/* リアクション選択エリア */
+.reaction-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* 絵文字ボタン */
+.reaction-option {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 48px;
+    height: 48px;
+
+    background-color: #1D1D27;
+    border: 1px solid #30303D;
+    border-radius: 8px;
+
+    cursor: pointer;
+    transition: 0.15s;
+}
+
+/* チェックボックスを非表示 */
+.reaction-option input {
+    display: none;
+}
+
+/* 選択状態 */
+.reaction-option:has(input:checked) {
+    background-color: var(--accent-selected);
+    border-color: var(--accent-hover);
+}
+
+/* 絵文字 */
+.reaction-option span {
+    font-size: 24px;
+}
+
+/* マウスを乗せたとき */
+.reaction-option:hover {
+    border-color: var(--accent-hover);
+}
+
 
 /* リアクション表示エリア */
 .reaction-area {
